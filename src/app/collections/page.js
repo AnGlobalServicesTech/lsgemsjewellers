@@ -269,11 +269,11 @@ export default function CollectionsPage() {
                   key={product.id}
                   className="group rounded-2xl bg-white border border-stone-200 hover:border-amber-400/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
                 >
-                  <div className="relative aspect-square overflow-hidden bg-stone-100">
+                  <div className="relative aspect-square overflow-hidden bg-[#0a0204] flex items-center justify-center">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                      className="w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                     />
 
                     <span className="absolute top-3 left-3 bg-gradient-to-r from-[#380c15] to-[#4d101d] text-amber-200 border border-amber-400/30 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-md z-10">

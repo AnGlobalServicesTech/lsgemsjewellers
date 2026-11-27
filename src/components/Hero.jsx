@@ -327,60 +327,77 @@ export default function Hero() {
         </div>
       </div>
 
-      <section className="py-24 sm:py-28 lg:py-32 bg-[#f6e6d3] border-b border-[#ebd7c2]">
+      <section className="py-[46px] sm:py-[62px] lg:py-[78px] bg-[#f6e6d3] border-b border-[#ebd7c2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#801428] font-bold block mb-2">
+          <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-11">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#801428] font-bold block mb-1.5">
               Curated Universes
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-bold text-stone-900">
               Discover By Creation
             </h2>
-            <div className="w-16 h-[2px] bg-[#801428] mx-auto mt-4" />
+            <div className="w-16 h-[2px] bg-[#801428] mx-auto mt-3.5" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CATEGORIES.map((category) => (
-              <Link
-                key={category.id}
-                href={category.href || `/collections?category=${encodeURIComponent(category.name)}`}
-                className="group relative rounded-2xl overflow-hidden bg-white border border-stone-200 hover:border-[#801428]/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 luxury-card-hover"
-              >
-                <div className="aspect-[4/5] relative overflow-hidden bg-stone-100">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-[1.015] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#160408]/95 via-[#1c0409]/60 via-40% to-transparent to-75% pointer-events-none" />
-                </div>
-                <div className="absolute bottom-0 inset-x-0 p-6 flex flex-col justify-end text-white">
-                  <span className="text-xs font-semibold text-amber-300 tracking-widest uppercase mb-1">
-                    {category.count}
-                  </span>
-                  <h3 className="font-serif text-xl font-bold text-white group-hover:text-amber-200 transition-colors">
-                    {category.name}
-                  </h3>
-                  <p className="text-xs text-stone-200 line-clamp-2 mt-1 opacity-90">
-                    {category.description}
-                  </p>
-                  <div className="mt-3 flex items-center gap-1.5 text-xs text-amber-300 font-bold uppercase tracking-wider">
-                    <span>Explore Suite</span>
-                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-amber-300" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[18px] sm:gap-[22px]">
+            {CATEGORIES.map((category) => {
+              const isHighlight = category.isHighlight;
+              return (
+                <Link
+                  key={category.id}
+                  href={category.href || `/collections?category=${encodeURIComponent(category.name)}`}
+                  className={`group relative rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 luxury-card-hover ${
+                    isHighlight
+                      ? "bg-gradient-to-br from-[#380c15] via-[#24060d] to-[#160408] border-2 border-amber-400/60 shadow-lg shadow-amber-950/20"
+                      : "bg-[#180408] border border-stone-200/90 hover:border-[#801428]/60 shadow-sm"
+                  }`}
+                >
+                  <div className="aspect-[4/5] relative overflow-hidden bg-stone-900">
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#140306]/95 via-[#1a0408]/65 via-45% to-transparent to-75% pointer-events-none" />
                   </div>
-                </div>
-              </Link>
-            ))}
+                  <div className="absolute bottom-0 inset-x-0 p-[18px] sm:p-[22px] flex flex-col justify-end text-white z-10">
+                    <div>
+                      <span className={`inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full mb-1 ${
+                        isHighlight
+                          ? "bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-stone-950 shadow-sm font-extrabold"
+                          : "bg-amber-400/20 border border-amber-400/35 text-amber-200 backdrop-blur-xs font-semibold"
+                      }`}>
+                        {category.count}
+                      </span>
+                    </div>
+                    <h3 className={`font-serif text-lg sm:text-xl font-bold transition-colors leading-tight ${
+                      isHighlight ? "text-amber-100 group-hover:text-white" : "text-white group-hover:text-amber-200"
+                    }`}>
+                      {category.name}
+                    </h3>
+                    <p className="text-xs text-stone-200/90 line-clamp-2 mt-1.5 leading-snug font-light">
+                      {category.description}
+                    </p>
+                    <div className="mt-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
+                      <span className={isHighlight ? "text-amber-300 group-hover:text-amber-200" : "text-amber-300"}>
+                        {isHighlight ? "View Complete Vault" : "Explore Suite"}
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform text-amber-300" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="py-24 sm:py-32 lg:py-36 bg-gradient-to-b from-[#380c15] via-[#2a070f] to-[#1c0409] text-stone-200 border-b border-amber-500/25 relative overflow-hidden">
+      <section className="py-14 sm:py-16 lg:py-20 bg-gradient-to-b from-[#380c15] via-[#2a070f] to-[#1c0409] text-stone-200 border-b border-amber-500/25 relative overflow-hidden">
         <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-10 w-[350px] h-[350px] bg-rose-950/20 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
             <div>
               <span className="text-xs uppercase tracking-[0.25em] text-amber-300 font-bold block mb-2">
                 Editorial Lookbook 2026
@@ -453,9 +470,9 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="py-24 sm:py-32 lg:py-36 bg-[#f6e6d3] border-b border-[#ebd7c2] relative">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#f6e6d3] border-b border-[#ebd7c2] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
             <div>
               <span className="text-xs uppercase tracking-[0.25em] text-[#801428] font-bold block mb-1.5">
                 The LS Gems and Jewellers Vault
@@ -490,11 +507,11 @@ export default function Hero() {
                   key={product.id}
                   className="group rounded-2xl bg-white border border-stone-200/80 hover:border-[#801428]/40 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 luxury-card-hover"
                 >
-                  <div className="relative aspect-square overflow-hidden bg-stone-100 flex items-center justify-center">
+                  <div className="relative aspect-square overflow-hidden bg-[#0a0204] flex items-center justify-center">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                      className="w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform duration-500"
                     />
                     <span className="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#380c15] via-[#52111f] to-[#380c15] text-amber-200 border border-amber-400/20 text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow">
                       {product.tag}
@@ -572,7 +589,7 @@ export default function Hero() {
             })}
           </div>
 
-          <div className="text-center mt-16 sm:mt-20">
+          <div className="text-center mt-10 sm:mt-12">
             <Link
               href="/collections"
               className="inline-flex items-center gap-2 px-8 py-3 rounded-full border-2 border-[#801428]/70 hover:border-[#801428] text-[#801428] hover:bg-[#380c15] hover:text-amber-200 text-xs font-bold uppercase tracking-widest transition-all shadow-sm gold-gleam-btn"
@@ -584,9 +601,9 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 lg:py-44 bg-[#f6e6d3] border-b border-[#ebd7c2] relative">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#f6e6d3] border-b border-[#ebd7c2] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs uppercase tracking-[0.25em] text-[#801428] font-bold block mb-2">
               Bullion &amp; Hallmarking Mastery
             </span>
@@ -685,9 +702,9 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 lg:py-44 bg-[#f6e6d3] border-b border-[#ebd7c2]">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#f6e6d3] border-b border-[#ebd7c2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-20 sm:mb-24">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs uppercase tracking-[0.25em] text-[#801428] font-bold block mb-2">
               Patrons of Distinction
             </span>
@@ -736,7 +753,7 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 lg:py-44 bg-[#f6e6d3] relative overflow-hidden">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#f6e6d3] relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl bg-gradient-to-br from-[#380c15] via-[#24060d] to-[#180307] border border-amber-500/35 p-7 sm:p-10 lg:p-12 shadow-2xl overflow-hidden">
             <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />

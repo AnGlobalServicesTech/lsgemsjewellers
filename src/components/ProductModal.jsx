@@ -79,11 +79,11 @@ export default function ProductModal() {
         </button>
 
         <div className="md:w-1/2 p-4 sm:p-6 bg-[#faf9f6] flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-200 shrink-0">
-          <div className="relative aspect-square max-h-[380px] sm:max-h-none rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/90 group shadow-sm flex items-center justify-center">
+          <div className="relative aspect-square max-h-[380px] sm:max-h-none rounded-2xl overflow-hidden bg-[#0a0204] border border-stone-200/90 group shadow-sm flex items-center justify-center">
             <img
               src={gallery[activeImageIndex] || selectedProduct.image}
               alt={selectedProduct.name}
-              className="w-full h-full object-cover object-center transform transition-transform duration-500 group-hover:scale-[1.02]"
+              className="w-full h-full object-contain object-center transform transition-transform duration-500 group-hover:scale-[1.02]"
             />
 
             <div className="absolute top-3 left-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
@@ -110,7 +110,7 @@ export default function ProductModal() {
                       : "border-stone-200 opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img src={img} alt={`Angle ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img src={img} alt={`Angle ${idx + 1}`} className="w-full h-full object-contain bg-[#0a0204]" />
                 </button>
               ))}
             </div>
